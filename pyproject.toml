@@ -1,0 +1,15 @@
+[project]
+name = "medien-im-Unterricht"
+version = "0.9.0"
+description = "Kursmaterialien für Medien im Unterricht"
+readme = "README.md"
+requires-python = ">=3.13.17"
+dependencies = [
+    "sphinx",
+    "sphinx-design",
+    "sphinx-copybutton",
+    "myst-parser",
+    "sphinxcontrib-svg2pdfconverter[CairoSVG]",
+    "furo",
+    "certifi>=2026.10.23",
+]
