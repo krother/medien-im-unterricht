@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Apps</title>
+<style>
+  body {
+    font-family: sans-serif;
+    background-color: black;
+    color: #00FF00;
+    padding: 2em;
+  }
+
+  input {
+    padding: 0.5em;
+    font-size: 1em;
+    width: 300px;
+    background-color: #444444;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1em;
+  }
+  .logo {
+    width: 300px;
+    height: 30px;
+    padding: 10px;
+    background-color: black;
+    margin-right: 1em;
+    justify-content: center;
+    font-weight: bold;
+  }
+
+  button {
+    margin-top: .6rem;
+    padding: 0.5rem 0.9rem;
+    background: #444444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  input.word {
+    width: 150px;
+    font-size: 1em;
+    padding: 0.4em;
+  }
+  .highlight {
+    color: #fff;
+    background-color: #4CAF50;
+    font-weight: bold;
+    padding: 0 2px;
+  }
+  #result, #finalResult {
+    font-weight: bold;
+    margin-top: 1em;
+  }
+  #finalInput {
+    width: 200px;
+    padding: 0.5em;
+    font-size: 1em;
+  }
+</style>
+</head>
+<body>
+
+<h2>Apps</h2>
+<p>Benenne die Apps, Webseiten oder Unternehmen. Die hervorgehobenen Buchstaben ergeben ein Lösungswort.</p>
+
+<div id="logos">
+  <div class="row">
+    <div class="logo">bekannte Suchmaschine</div>
+    <input class="word" maxlength="6" data-word="google" data-index="0" placeholder="6 Buchstaben">
+    <span class="highlight-box" id="h0"></span>
+  </div>
+  <div class="row">
+    <div class="logo">iFrucht</div>
+    <input class="word" maxlength="5" data-word="apple" data-index="1" placeholder="5 Buchstaben">
+    <span class="highlight-box" id="h1"></span>
+  </div>
+  <div class="row">
+    <div class="logo">freie Enzyklopädie</div>
+    <input class="word" maxlength="9" data-word="wikipedia" data-index="2" placeholder="9 Buchstaben">
+    <span class="highlight-box" id="h2"></span>
+  </div>
+  <div class="row">
+    <div class="logo">benötigt Adressen mit @</div>
+    <input class="word" maxlength="8" data-word="email" data-index="3" placeholder="5 Buchstaben">
+    <span class="highlight-box" id="h3"></span>
+  </div>
+  <div class="row">
+    <div class="logo">Streaminganbieter</div>
+    <input class="word" maxlength="7" data-word="netflix" data-index="4" placeholder="7 Buchstaben">
+    <span class="highlight-box" id="h4"></span>
+  </div>
+  <div class="row">
+    <div class="logo">App für Textnachrichten</div>
+    <input class="word" maxlength="8" data-word="whatsapp" data-index="5" placeholder="8 Buchstaben">
+    <span class="highlight-box" id="h5"></span>
+  </div>
+  <div class="row">
+    <div class="logo">Plattform zum Bilder teilen</div>
+    <input class="word" maxlength="9" data-word="instagram" data-index="6" placeholder="9 Buchstaben">
+    <span class="highlight-box" id="h6"></span>
+  </div>
+  <div class="row">
+    <div class="logo">Kurzfilmportal</div>
+    <input class="word" maxlength="7" data-word="youtube" data-index="7" placeholder="7 Buchstaben">
+    <span class="highlight-box" id="h7"></span>
+  </div>
+  <div class="row">
+    <div class="logo">Hersteller eines Betriebssystems</div>
+    <input class="word" maxlength="9" data-word="microsoft" data-index="8" placeholder="9 Buchstaben">
+    <span class="highlight-box" id="h8"></span>
+  </div>
+</div>
+
+<hr>
+
+<h3>Gib das Lösungswort ein:</h3>
+<input id="finalInput" type="text" placeholder="Lösungswort eingeben">
+<button onclick="checkFinal()">Prüfen</button>
+<p id="finalResult"></p>
+
+<script>
+const highlightLetters = ["G","L","A","S","F","A","S","E","R"];
+const inputs = document.querySelectorAll(".word");
+const result = document.getElementById("result");
+
+inputs.forEach(input => {
+  input.addEventListener("input", () => {
+    const correct = input.dataset.word;
+    const val = input.value.trim().toLowerCase();
+    const idx = parseInt(input.dataset.index);
+    const span = document.getElementById("h" + idx);
+
+    if (val === correct) {
+      span.innerHTML = `<span class="highlight">${highlightLetters[idx]}</span>`;
+    } else {
+      span.textContent = "";
+    }
+  });
+});
+
+
+function checkFinal() {
+  const val = document.getElementById("finalInput").value.trim().toLowerCase();
+  const out = document.getElementById("finalResult");
+  if (val === "glasfaser") {
+    out.textContent = "Lösungsbuchstaben: TE";
+    out.style.color = "green";
+  } else {
+    out.textContent = "Falsches Wort.";
+    out.style.color = "red";
+  }
+}
+</script>
+
+</body>
+</html>

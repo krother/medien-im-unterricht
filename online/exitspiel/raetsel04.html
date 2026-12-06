@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Die Geschichte des Internets</title>
+<style>
+  body {
+    background-color: black;
+    color: #00FF00;
+    font-family: monospace;
+    padding: 2em;
+    font-family: sans-serif;
+    display: flex;
+    line-height: 1.6;
+  }
+  #text {
+    flex: 3;
+    padding-right: 2em;
+  }
+  #wordlist {
+    flex: 1;
+    background-color: #eef;
+    padding: 1em;
+    border-radius: 8px;
+  }
+  
+  .blank {
+    display: inline-block;
+    min-width: 120px;
+    min-height: 1.2em;
+    background-color: #fff8dc;
+    border: 2px dashed #999;
+    border-radius: 4px;
+    text-align: center;
+    vertical-align: middle;
+    padding: 0.2em;
+    margin: 0 0.2em;
+  }
+  .blank.correct {
+    background-color: #c8f7c5;
+    border-color: #3b7a2a;
+  }
+  .word {
+    background-color: #dde;
+    border: 1px solid #999;
+    padding: 0.4em;
+    margin: 0.3em;
+    border-radius: 4px;
+    cursor: grab;
+    text-align: center;
+  }
+  .word.dragging {
+    opacity: 0.6;
+  }
+  #result {
+    font-weight: bold;
+    color: green;
+    margin-top: 1em;
+  }
+</style>
+</head>
+<body>
+
+<div id="text">
+  <h2>Die Geschichte des Internets</h2>
+  <p>
+    Die Geschichte des Internets beginnt lange vor der eigentlichen Entstehung des Internets. 
+    Den Grundstein für das digitale Zeitalter legte schon im 19. Jahrhundert 
+    <span class="blank" data-answer="Ada Lovelace"></span>. 
+    Sie gilt als die erste Programmiererin der Welt, da sie als Erste erkannte, dass 
+    <span class="blank" data-answer="Maschinen"></span> 
+    nicht nur Zahlen, sondern auch Symbole und Instruktionen verarbeiten könnten – eine Idee, die die Grundlage moderner Computer bildet.
+  </p>
+
+  <p>
+    Ein Jahrhundert später trug <span class="blank" data-answer="Alan Turing"></span> 
+    entscheidend dazu bei, die theoretischen Konzepte der Informatik zu entwickeln. 
+    Seine Maschine führte algorithmische Berechnungen durch und wurde während des Zweiten Weltkriegs zur Entschlüsselung von 
+    <span class="blank" data-answer="Funknachrichten"></span> 
+    eingesetzt – ein Meilenstein, der nicht nur die Geschichte beeinflusste, sondern auch die Entwicklung von Computern beschleunigte.
+  </p>
+
+  <p>
+    Ab den 1950er- entwickelte <span class="blank" data-answer="Grace Hopper"></span> 
+    die erste moderne Programmiersprache COBOL. 
+    Sie prägte den Begriff „Bug“, nachdem ihr Team im damals noch riesigen Computer eine 
+    <span class="blank" data-answer="Motte"></span> fanden. 
+    In den späten 60'ern entwickelten Forscher in den USA das ARPANET, ein erstes 
+    <span class="blank" data-answer="Computernetzwerk"></span> 
+    und der direkte Vorläufer des Internets. 1967 bestand es immerhin schon aus 15 Computern.
+  </p>
+
+  <p>
+    Eine weitere Pionierin war <span class="blank" data-answer="Margaret Hamilton"></span>, 
+    die zeigte wie wichtig zuverlässige Software ist. 
+    Sie programmierte die Software für die Apollo-Mondfähre - ausgedruckt ein Papierstapel höher als die Programmiererin selbst.
+  </p>
+
+  <p>
+    In den 1970er- und 1980er-Jahren entstanden erste persönliche Computer. 
+    <span class="blank" data-answer="Steve Jobs"></span> 
+    hatte eine Vision von benutzerfreundlicher Technologie, die in seiner Firma Apple bis heute beispielhaft ist. 
+    <span class="blank" data-answer="Bill Gates"></span> 
+    half dabei, mit Microsoft Computer in Haushalte und Büros zu bringen – eine Voraussetzung dafür, dass das Internet überhaupt massenhaft genutzt werden konnte.
+  </p>
+
+  <p>
+    Das <span class="blank" data-answer="World Wide Web"></span> 
+    wie wir es kennen wurde 1989 von <span class="blank" data-answer="Tim Berners-Lee"></span> 
+    erfunden. Seine Idee, Seiten über anklickbare Links zu verbinden, ist für uns heute selbstverständlich. 
+    Um die wachsende Informationsflut des Internets zugänglich zu machen, entstanden bald Suchmaschinen, von denen wohl 
+    <span class="blank" data-answer="Google"></span> die bekannteste ist.
+  </p>
+
+  <p>
+    Eine der größten Errungenschaften hinter den Kulissen ist das freie Betriebssystem Linux des Finnen 
+    <span class="blank" data-answer="Linus Torvalds"></span>, 
+    ohne das heute die meisten Server undenkbar wären.
+  </p>
+
+  <p id="result"></p>
+</div>
+
+<div id="wordlist">
+  <h3>Wörter</h3>
+  <div class="word" draggable="true">Ada Lovelace</div>
+  <div class="word" draggable="true">Alan Turing</div>
+  <div class="word" draggable="true">Bill Gates</div>
+  <div class="word" draggable="true">Computernetzwerk</div>
+  <div class="word" draggable="true">Funknachrichten</div>
+  <div class="word" draggable="true">Google</div>
+  <div class="word" draggable="true">Grace Hopper</div>
+  <div class="word" draggable="true">Linus Torvalds</div>
+  <div class="word" draggable="true">Maschinen</div>
+  <div class="word" draggable="true">Motte</div>
+  <div class="word" draggable="true">Margaret Hamilton</div>
+  <div class="word" draggable="true">Steve Jobs</div>
+  <div class="word" draggable="true">Tim Berners-Lee</div>
+  <div class="word" draggable="true">World Wide Web</div>
+</div>
+
+<script>
+  const words = document.querySelectorAll(".word");
+  const blanks = document.querySelectorAll(".blank");
+  const result = document.getElementById("result");
+
+  words.forEach(word => {
+    word.addEventListener("dragstart", e => {
+      e.dataTransfer.setData("text/plain", word.textContent);
+      word.classList.add("dragging");
+    });
+    word.addEventListener("dragend", () => word.classList.remove("dragging"));
+  });
+
+  blanks.forEach(blank => {
+    blank.addEventListener("dragover", e => e.preventDefault());
+    blank.addEventListener("drop", e => {
+      e.preventDefault();
+      const dropped = e.dataTransfer.getData("text/plain");
+      if (dropped === blank.dataset.answer) {
+        blank.textContent = dropped;
+        blank.classList.add("correct");
+        // Das zugehörige Wort aus der Liste deaktivieren
+        words.forEach(w => {
+          if (w.textContent === dropped) {
+            w.draggable = false;
+            w.style.opacity = "0.5";
+          }
+        });
+        checkCompletion();
+      } else {
+        blank.textContent = "❌";
+        blank.classList.remove("correct");
+      }
+    });
+  });
+
+  function checkCompletion() {
+    const allCorrect = Array.from(blanks).every(b => b.classList.contains("correct"));
+    if (allCorrect) {
+      result.textContent = "Lösungsbuchstaben: GO";
+      result.style.color = "green";
+    }
+  }
+</script>
+
+</body>
+</html>

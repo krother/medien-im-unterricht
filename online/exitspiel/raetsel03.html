@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Passwörter</title>
+<style>
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background-color: black;
+    color: #00FF00;
+    padding: 2rem;
+    line-height: 1.45;
+  }
+
+  h1 {
+    margin: 0 0 0.6rem 0;
+    font-size: 1.4rem;
+  }
+
+  p.lead {
+    margin: 0 0 1rem 0;
+  }
+
+  .row {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    flex-wrap: wrap;
+  }
+
+  .col {
+    flex: 1 1 320px;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  input[type="password"] {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #cfd6e3;
+    background-color: #444444;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  button {
+    margin-top: .6rem;
+    padding: 0.5rem 0.9rem;
+    background: #444444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:active { transform: translateY(1px); }
+
+  /* Mehrspaltiges <pre> */
+  .wordlist {
+    background: #111827;
+    color: #e6eef8;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    overflow: auto;
+    /* Mehrere Spalten innerhalb des pre */
+    column-count: 3;
+    column-gap: 1rem;
+    white-space: pre-wrap; /* erlaubt Zeilenumbruch in pre bei Spalten */
+  }
+
+  #result {
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+
+  .ok { color: #0b7a3a; }
+  .err { color: #b02a37; }
+</style>
+</head>
+<body>
+  <h1>Passwörter</h1>
+  <p class="lead">Knacke das Passwort. Für den Anfang kannst du es einmal mit einigen der Top 200 Passwörter aus Deutschland probieren.</p>
+
+  <div class="row">
+    <div class="col">
+      <label for="pw">Passwort</label>
+      <input id="pw" type="password" autocomplete="off" placeholder="Gib ein Passwort ein">
+      <div>
+        <button id="checkBtn">Prüfen</button>
+      </div>
+      <p id="result" aria-live="polite"></p>
+    </div>
+
+    <div class="col">
+      <label>Passwortliste (Auszug)</label>
+      <pre class="wordlist" aria-label="Liste von Passwörtern">
+123456        password      111111
+abc123        iloveyou      dragon
+monkey        1q2w3e4r     asdfhjkl
+football      princess      aaaaaa
+fuckyou       computer      pokemon
+12334qwer     daniel        shadow
+admin         testing       trustno1
+      </pre>
+    </div>
+  </div>
+
+<script>
+  (function(){
+    const correct = "pokemon";
+    const pwInput = document.getElementById("pw");
+    const btn = document.getElementById("checkBtn");
+    const result = document.getElementById("result");
+
+    function show(text, ok) {
+      result.textContent = text;
+      result.className = ok ? "ok" : "err";
+    }
+
+    function check() {
+      // einfache, großzügige Prüfung: vergleichen in Kleinschreibung, trimmt whitespace
+      const val = (pwInput.value || "").trim().toLowerCase();
+      if (val === correct) {
+        show("Lösungsbuchstaben: DEN", true);
+      } else {
+        show("Falsches Passwort.", false);
+      }
+    }
+
+    btn.addEventListener("click", check);
+    // Enter im Feld drückt ebenfalls prüfen
+    pwInput.addEventListener("keydown", function(e){
+      if (e.key === "Enter") {
+        e.preventDefault();
+        check();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

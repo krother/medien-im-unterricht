@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verschlüsselung</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: black;
+    color: #00FF00;
+    padding: 2em;
+    font-family: sans-serif;
+    line-height: 1.5;
+  }
+  #textDiv {
+    border: 1px solid #ccc;
+    padding: 15px;
+    width: 80%;
+    margin: 20px auto;
+    text-align: left;
+    line-height: 1.7;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 20px auto;
+  }
+  td {
+    border: 1px solid #888;
+    padding: 8px;
+    width: 25px;
+    text-align: center;
+    user-select: none;
+  }
+  .draggable {
+    background: #444444;
+    cursor: grab;
+  }
+  .drag-over {
+    background-color: #666666;
+  }
+  input {
+    background: #444444;
+    color: white;  
+  }
+  button {
+    margin-top: .6rem;
+    padding: 0.5rem 0.9rem;
+    background: #444444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<h1>Rätsel 6: Verschlüsselung</h2>
+  <p>Entschlüssle den Text, indem du Buchstaben vertauschst. Ziehe die grauen Buchstaben zu dem Buchstaben, mit dem du tauschen möchtest. Finde heraus, worum es in dem Text geht.</p>
+  <p><strong>Tipp: </strong>Fange mit den häufigen Buchstaben an.</p>
+
+<!-- 1. Lorem Ipsum text -->
+<div id="textDiv">
+WV AGR WDXHGI WDX RGJW, OWR TGQQW VDPT WDXWX FGXKWX UGWVW WRFGQQWRQ YXO NICF VQCIK YXO FIYWPUIDPT OGHDQ GYN WDXWX JGYH, YH DTX VDPT OCRQ VPTHWPUWX KY IGVVWX. GXFWICPUQ OYRPT OWX OYNQ OWV UGWVWV UGH WDX NYPTV GXFWIGYNWX. WR VWQKQW VDPT YXQWR OWX JGYH, GYN OWH OWR RGJW VGVV YXO VPTHWDPTWIQW: ADW NRCT JDX DPT, WYPT WDXHGI SWRVCWXIDPT GXKYQRWNNWX. HGX TGQ HDR WRKGWTIQ, OGVV DTR OWR JWVQW VGWXFWR DX OWR FGXKWX YHFWJYXF AGWRQ. WYRW VQDHHW VCII YXYWJWRQRCNNWX VWDX. DVQ OGV AGTR? DTR AYWROWQ HWDX TWRK WRNRWYWX, AWXX DTR HDR WDXW SRCJW WYRWV AYXOWRJGRWX FWVGXFV FWJWX AYWROWQ. VCIPTW ACRQW TCWRQW OWR RGJW VWTR FWRXW. WR RDPTQWQW VDPT GYN YXO JWFGXX VCNCRQ, GYN RGJWXGRQ KY URGWPTKWX. OGJWD WXQFIDQQ DTH OWR UGWVW YXO IGXOWQW GYN OWH JCOWX, YXHDQQWIJGR BCR OWX BCROWRSNCQWX OWV NYPTVWV. OWR VPTXGSSQW DTX VDPT YXO QRYF DTX DX VDPTWRTWDQ. BCRTWR GJWR RDWN WR XCPT OWH RGJWX KY: WDX FIYWPU NYWR HDPT, OGVV OY VC WDQWI JDVQ. VC JDX DPT ZWQKQ KY ODWVWH ACTIVPTHWPUWXOWX UGWVW FWUCHHWX. GYN OWDXWX FWVGXF UGXX DPT OGFWFWX FWRXW BWRKDPTQWX.
+</div>
+
+<!-- 2. Substitution Table -->
+<table id="subTable">
+  <tr id="alphaRow"></tr>
+  <tr id="subsRow"></tr>
+</table>
+
+<!-- 4. Reset Button -->
+<button id="resetBtn">Reset</button>
+
+<script>
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const alphaRow = document.getElementById('alphaRow');
+  const subsRow = document.getElementById('subsRow');
+  const textDiv = document.getElementById('textDiv');
+  const resetBtn = document.getElementById('resetBtn');
+  const originalText = textDiv.innerText;
+  let currentOrder = alphabet.split('');
+
+  // Build alphabet header
+  /*
+  alphabet.split('').forEach(ch => {
+    const td = document.createElement('td');
+    td.textContent = ch;
+    alphaRow.appendChild(td);
+  });
+  */
+
+  // Build substitution row with draggable letters
+  function buildSubRow() {
+    subsRow.innerHTML = '';
+    alphabet.split('').forEach(ch => {
+      const td = document.createElement('td');
+      td.textContent = ch;
+      td.classList.add('draggable');
+      td.draggable = true;
+      subsRow.appendChild(td);
+    });
+  }
+  buildSubRow();
+
+  // Drag-and-drop variables
+  let draggedCell = null;
+
+  subsRow.addEventListener('dragstart', e => {
+    draggedCell = e.target.closest('.draggable');
+  });
+
+  subsRow.addEventListener('dragover', e => {
+    e.preventDefault();
+    const target = e.target.closest('.draggable');
+    if (target && target !== draggedCell) {
+      target.classList.add('drag-over');
+    }
+  });
+
+  subsRow.addEventListener('dragleave', e => {
+    const target = e.target.closest('.draggable');
+    if (target) target.classList.remove('drag-over');
+  });
+
+  subsRow.addEventListener('drop', e => {
+    e.preventDefault();
+    const target = e.target.closest('.draggable');
+    if (!target || target === draggedCell) return;
+    target.classList.remove('drag-over');
+
+    // **3. Swap the two dragged letters**
+    const draggedIndex = [...subsRow.children].indexOf(draggedCell);
+    const targetIndex = [...subsRow.children].indexOf(target);
+
+    const temp = draggedCell.textContent;
+    draggedCell.textContent = target.textContent;
+    target.textContent = temp;
+
+    // Update mapping and apply substitution
+    updateMapping();
+  });
+
+  function updateMapping() {
+    currentOrder = [...subsRow.children].map(td => td.textContent);
+    applySubstitution();
+  }
+
+  function applySubstitution() {
+    const text = originalText;
+    let result = '';
+    for (let ch of text) {
+      const isLower = ch >= 'a' && ch <= 'z';
+      const upper = ch.toUpperCase();
+      const idx = alphabet.indexOf(upper);
+      if (idx !== -1) {
+        const sub = currentOrder[idx];
+        result += isLower ? sub.toLowerCase() : sub;
+      } else {
+        result += ch;
+      }
+    }
+    textDiv.innerText = result;
+  }
+
+  // 4. Reset button: restore text and table
+  resetBtn.addEventListener('click', () => {
+    textDiv.innerText = originalText;
+    currentOrder = alphabet.split('');
+    buildSubRow();
+  });
+</script>
+
+<section style="font-family: sans-serif; margin-top: 2em;">
+  <label for="foodInput" style="display: block; margin-bottom: 0.5em;">
+    Um welchen essbaren Gegenstand geht es in dem Text?
+  </label>
+
+  <input id="foodInput" type="text" placeholder="Wort eingeben" 
+         style="padding: 0.5em; font-size: 1em;">
+  <button onclick="checkFood()" style="padding: 0.5em; font-size: 1em;">Prüfen</button>
+
+  <p id="foodResult" style="font-weight: bold; margin-top: 1em;"></p>
+
+  <script>
+    function normalize(input) {
+      return input
+        .toLowerCase()
+        .replace("ä", "ae")
+        .trim();
+    }
+
+    function checkFood() {
+      const input = document.getElementById("foodInput").value;
+      const result = document.getElementById("foodResult");
+      const normalized = normalize(input);
+
+      if (normalized === "kaese") {
+        result.textContent = "Lösungsbuchstaben: SCHLA";
+        result.style.color = "green";
+      } else {
+        result.textContent = "Falsche Eingabe. Versuch es nochmal!";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</section>
+
+
+</body>
+</html>

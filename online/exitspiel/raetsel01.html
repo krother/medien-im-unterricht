@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Wortsuche</title>
+<style>
+  body {
+    background-color: black;
+    color: #00FF00;
+    font-family: monospace;
+    padding: 2em;
+  }
+  table {
+    border-collapse: collapse;
+    margin-bottom: 1em;
+  }
+  td {
+    width: 26px;
+    height: 26px;
+    text-align: center;
+    border: 1px solid #ccc;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 4px;
+  }
+  input#wordInput {
+    padding: 0.5em;
+    font-size: 1em;
+    width: 300px;
+    background-color: #444444;
+  }
+  #foundWords {
+    margin-top: 1em;
+    font-weight: bold;
+  }
+  #solution {
+    margin-top: 1em;
+    font-weight: bold;
+    color: green;
+  }
+  .row {
+    display: flex;
+    gap: 1rem;
+    align-items: start;
+    flex-wrap: wrap;
+  }
+
+  .col {
+    flex: 1 1 320px;
+  }
+ </style>
+</head>
+<body>
+
+<h1>Die Matrix</h1>
+<p>Finde 10 Wörter, die mit dem Internet zu tun haben:</p>
+  <div class="row">
+    <div class="col">
+
+<table id="matrix">
+<tr><td>G</td><td>H</td><td>L</td><td>A</td><td>M</td><td>C</td><td>K</td><td>D</td><td>Q</td><td>W</td><td>K</td><td>M</td><td>Q</td><td>C</td><td>B</td></tr>
+<tr><td>S</td><td>V</td><td>E</td><td>R</td><td>S</td><td>C</td><td>H</td><td>L</td><td>U</td><td>E</td><td>S</td><td>S</td><td>E</td><td>L</td><td>N</td></tr>
+<tr><td>X</td><td>E</td><td>B</td><td>U</td><td>O</td><td>W</td><td>Y</td><td>D</td><td>K</td><td>B</td><td>A</td><td>U</td><td>G</td><td>Y</td><td>M</td></tr>
+<tr><td>H</td><td>R</td><td>R</td><td>V</td><td>Z</td><td>U</td><td>B</td><td>A</td><td>T</td><td>S</td><td>D</td><td>C</td><td>T</td><td>S</td><td>J</td></tr>
+<tr><td>V</td><td>B</td><td>D</td><td>V</td><td>M</td><td>F</td><td>T</td><td>T</td><td>M</td><td>E</td><td>L</td><td>H</td><td>C</td><td>T</td><td>P</td></tr>
+<tr><td>O</td><td>I</td><td>C</td><td>H</td><td>E</td><td>W</td><td>F</td><td>E</td><td>J</td><td>I</td><td>P</td><td>M</td><td>G</td><td>R</td><td>W</td></tr>
+<tr><td>F</td><td>N</td><td>O</td><td>E</td><td>B</td><td>R</td><td>X</td><td>N</td><td>R</td><td>T</td><td>T</td><td>A</td><td>S</td><td>E</td><td>H</td></tr>
+<tr><td>I</td><td>D</td><td>O</td><td>M</td><td>A</td><td>I</td><td>N</td><td>B</td><td>Y</td><td>E</td><td>E</td><td>S</td><td>Q</td><td>A</td><td>K</td></tr>
+<tr><td>V</td><td>U</td><td>K</td><td>T</td><td>Q</td><td>J</td><td>H</td><td>A</td><td>J</td><td>F</td><td>M</td><td>C</td><td>Y</td><td>M</td><td>V</td></tr>
+<tr><td>E</td><td>N</td><td>I</td><td>K</td><td>S</td><td>W</td><td>M</td><td>N</td><td>H</td><td>R</td><td>R</td><td>H</td><td>B</td><td>I</td><td>R</td></tr>
+<tr><td>X</td><td>G</td><td>E</td><td>J</td><td>T</td><td>C</td><td>U</td><td>K</td><td>W</td><td>Y</td><td>D</td><td>I</td><td>D</td><td>N</td><td>C</td></tr>
+<tr><td>F</td><td>B</td><td>B</td><td>R</td><td>O</td><td>W</td><td>S</td><td>E</td><td>R</td><td>F</td><td>K</td><td>N</td><td>M</td><td>G</td><td>W</td></tr>
+<tr><td>S</td><td>O</td><td>Z</td><td>I</td><td>A</td><td>L</td><td>E</td><td>M</td><td>E</td><td>D</td><td>I</td><td>E</td><td>N</td><td>P</td><td>K</td></tr>
+</table>
+</div>
+    <div class="col">
+
+<input type="text" id="wordInput" placeholder="Wort eingeben">
+<button onclick="checkWord()" style="padding: 1em; color:#00FF00; background-color: #444444;">Prüfen</button>
+
+<div id="foundWords">Gefundene Wörter: </div>
+<div id="solution"></div>
+</div></div>
+
+<script>
+const words = [
+  "SOZIALEMEDIEN",
+  "VERSCHLUESSELN",
+  "BROWSER",
+  "DOMAIN",
+  "SERVER",
+  "ROUTER",
+  "VERBINDUNG",
+  "COOKIE",
+  "DATENBANK",
+  "WEBSEITE",
+  "SUCHMASCHINE",
+  "STREAMING"
+
+];
+
+let found = [];
+
+function checkWord() {
+  const input = document.getElementById("wordInput").value.trim().toUpperCase();
+  if (input === "") return;
+
+  if (words.includes(input) && !found.includes(input)) {
+    found.push(input);
+  }
+
+  document.getElementById("foundWords").textContent = "Gefundene Wörter: " + found.join(", ");
+
+  if (found.length >= words.length - 2) {
+    document.getElementById("solution").textContent = "Alle Wörter gefunden! Lösungsbuchstaben: BIT";
+  }
+
+  document.getElementById("wordInput").value = "";
+  document.getElementById("wordInput").focus();
+}
+</script>
+
+</body>
+</html>

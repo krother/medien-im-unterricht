@@ -6,7 +6,7 @@
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = 'Python Basics'
+project = 'Medien im Unterricht'
 copyright = '2026, Kristian Rother'
 author = 'Kristian Rother'
 release = '1.0'

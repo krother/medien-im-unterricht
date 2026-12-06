@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Programme</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    background-color: black;
+    color: #00FF00;
+    padding: 2em;
+    line-height: 1.5;
+  }
+  input {
+    width: 20%;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #cfd6e3;
+    background-color: #444444;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  button {
+    margin-top: .6rem;
+    padding: 0.5rem 0.9rem;
+    background: #444444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Rätsel 7: Programme</h1>
+  <p>Führe die folgenden Programme aus, um einen Code aus drei Ziffern zu erhalten.</p>
+  <p>Einen Computer brauchst du aber nicht. Stattdessen hilft dabei ein Stift und ein Blatt Papier, idealerweise mit Karos. Gib den Code unten ein.</p>
+
+  <table border="1">
+      <tr>
+        <th style="padding: 10px;"><h3>Programm 1</h3></th>
+        <th style="padding: 10px;"><h3>Programm 2</h3></th>
+        <th style="padding: 10px;"><h3>Programm 3</h3></th>
+      </tr>
+      <tr>
+  <td style="padding: 10px;">
+  <pre>
+LINKS
+UNTEN
+RECHTS
+UNTEN
+LINKS
+OBEN
+RECHTS
+OBEN
+  </pre>
+  </td>
+
+  <td style="padding: 10px;">
+  <pre>
+WIEDERHOLE 2x
+{
+    RECHTS
+    UNTEN
+    LINKS
+}
+  </pre>
+  </td>
+
+  <td style="padding: 10px;">
+  <pre>
+    RICHTUNG = LINKS
+    VORWÄRTS
+    90° NACH LINKS DREHEN
+    VORWÄRTS
+    90° NACH LINKS DREHEN
+(*) VORWÄRTS
+    90° NACH RECHTS DREHEN
+    ZWEI SCHRITTE ZURÜCK ZUM (*)
+  </pre>
+  </td>
+
+  </tr>
+  </table>
+
+  <h3>Code-Eingabe:</h3>
+  <input id="codeInput" type="text" placeholder="Code eingeben" style="padding: 0.5em; font-size: 1em;">
+  <button onclick="checkCode()" style="padding: 0.5em; font-size: 1em;">Prüfen</button>
+
+  <p id="result" style="font-weight: bold; margin-top: 1em;"></p>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById("codeInput").value.trim();
+      const result = document.getElementById("result");
+
+      if (input === "836") {
+        result.textContent = "Lösungsbuchstaben: GEN";
+        result.style.color = "green";
+      } else {
+        result.textContent = "Falscher Code. Versuch es nochmal!";
+        result.style.color = "red";
+      }
+    }
+  </script>
+</body>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Substitution Generator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    line-height: 1.6;
+  }
+  textarea {
+    width: 100%;
+    height: 120px;
+    margin-top: 10px;
+    font-family: monospace;
+    font-size: 14px;
+  }
+  table {
+    border-collapse: collapse;
+    margin: 20px 0;
+    text-align: center;
+  }
+  th, td {
+    border: 1px solid #999;
+    padding: 6px 10px;
+    min-width: 20px;
+  }
+  #output {
+    white-space: pre-wrap;
+    background: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 15px;
+  }
+  button {
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<h2>Random Substitution Cipher Generator</h2>
+<p>Paste or type your clear text below and click <strong>Generate Random Substitution</strong>:</p>
+
+<textarea id="inputText" placeholder="Paste your clear text here..."></textarea>
+<br>
+<button id="generateBtn">Generate Random Substitution</button>
+
+<h3>Substitution Table</h3>
+<table id="subTable">
+  <tr id="alphaRow"></tr>
+  <tr id="subsRow"></tr>
+</table>
+
+<h3>Converted Text (Uppercase)</h3>
+<div id="output"></div>
+
+<script>
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const alphaRow = document.getElementById('alphaRow');
+  const subsRow = document.getElementById('subsRow');
+  const output = document.getElementById('output');
+  const inputText = document.getElementById('inputText');
+  const generateBtn = document.getElementById('generateBtn');
+
+  // Build alphabet header row
+  alphabet.split('').forEach(ch => {
+    let th = document.createElement('th');
+    th.textContent = ch;
+    alphaRow.appendChild(th);
+
+    let td = document.createElement('td');
+    td.textContent = '';
+    subsRow.appendChild(td);
+  });
+
+  function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
+  function generateSubstitutionMap() {
+    const shuffled = shuffleArray(alphabet.split(''));
+    const map = {};
+    for (let i = 0; i < alphabet.length; i++) {
+      map[alphabet[i]] = shuffled[i];
+    }
+    return map;
+  }
+
+  function updateSubstitutionTable(map) {
+    [...subsRow.children].forEach((cell, i) => {
+      const letter = alphabet[i];
+      cell.textContent = map[letter];
+    });
+  }
+
+  generateBtn.addEventListener('click', () => {
+    const clearText = inputText.value.toUpperCase();
+    if (!clearText.trim()) {
+      alert("Please paste or type some text first.");
+      return;
+    }
+
+    const map = generateSubstitutionMap();
+    updateSubstitutionTable(map);
+
+    // Apply random substitution
+    const substituted = clearText
+      .split('')
+      .map(ch => map[ch] || ch)
+      .join('');
+
+    output.textContent = substituted;
+  });
+</script>
+
+</body>
+</html>

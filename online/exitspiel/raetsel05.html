@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Wahr oder Falsch</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00FF00;
+      padding: 2em;
+      font-family: sans-serif;
+      line-height: 1.5;
+    }
+    label {
+      display: block;
+      margin: 0.4em 0;
+    }
+    button {
+      margin-top: 1em;
+      font-size: 1em;
+      padding: 0.5rem 0.9rem;
+      background: #444444;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #result {
+      font-weight: bold;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Wahr oder Falsch?</h1>
+  <p>Prüfe die folgenden Aussagen auf ihren Wahrheitsgehalt</p>
+  <p>klicke alle korrekten Aussagen an.</p>
+
+  <form id="quiz">
+    <label><input type="checkbox" id="a"> Etwa 45% der weltweit verschickten e-Mails sind Spam-Nachrichten.</label>
+    <label><input type="checkbox" id="b"> Eine kurze elektronische Nachricht von Berlin nach Australien ist etwa 1 Millisekunde unterwegs.</label>
+    <label><input type="checkbox" id="c"> Die meisten Webseiten sind in der Sprache HTML geschrieben.</label>
+    <label><input type="checkbox" id="d"> Über das Internet lassen sich nur bestimmte Dateitypen übertragen (z.B. PDF, Word, Zip, PNG).</label>
+    <label><input type="checkbox" id="e"> Wenn du eine Webseite besuchst, kann diese beliebige Programme auf deinem Gerät ausführen.</label>
+    <label><input type="checkbox" id="f"> Um den Text eines Buches mit 1000 Seiten zu speichern, brauchst du etwas unter 2 MB Speicherplatz.</label>
+    <label><input type="checkbox" id="g"> Sicherheitsbehörden können auf deinem Computer beliebige Dateien auslesen.</label>
+    <label><input type="checkbox" id="h"> Ein Computer kann über 1 Milliarde Additionen pro Sekunde ausführen.</label>
+  </form>
+
+  <button onclick="checkAnswers()">Prüfen</button>
+  <p id="result"></p>
+
+  <script>
+    function checkAnswers() {
+      // Richtige Antworten (true = richtig, false = falsch)
+      const correct = {
+        a: true,
+        b: false,
+        c: true,
+        d: false,
+        e: false,
+        f: true,
+        g: false,
+        h: true
+      };
+
+      let correctCount = 0;
+      for (let key in correct) {
+        const checked = document.getElementById(key).checked;
+        if (checked === correct[key]) {
+          correctCount++;
+        }
+      }
+
+      const result = document.getElementById("result");
+      if (correctCount === 8) {
+        result.textContent = "Lösungsbuchstaben: NG";
+        result.style.color = "green";
+      } else if (correctCount >= 4) {
+        result.textContent = "Du hast mindestens 4 richtig!";
+        result.style.color = "orange";
+      } else {
+        result.textContent = "Leider ganz falsch.";
+        result.style.color = "red";
+      }
+    }
+  </script>
+
+</body>
+</html>

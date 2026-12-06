@@ -16,6 +16,7 @@ Inhalt
    spiele/README.rst
    sprachmodelle/README.rst
    intro/rechtliches.rst
+   accessibility.rst
    projekt/README.rst
    links.rst
 
