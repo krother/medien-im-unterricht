@@ -11,16 +11,19 @@ Inhalt
    :maxdepth: 1
 
    intro/README.rst
+   intro/modelle.rst
    analog/README.rst
    online/README.rst
    spiele/README.rst
-   sprachmodelle/README.rst
    intro/rechtliches.rst
-   accessibility.rst
    projekt/README.rst
-   links.rst
 
 --------------
+
+Kontakt
+-------
+
+`kristian.rother@posteo.de`
 
 
 .. topic:: License

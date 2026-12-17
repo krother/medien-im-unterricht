@@ -12,7 +12,7 @@ Beschreibung
 
 In diesem Kurs arbeitest du ein Spiel aus, das im medizinpädagogischen
 Fachunterricht eingesetzt werden kann. Dazu entwickelst du in einer
-Gruppe von 2-4 Personen ein “Escape-Spiel” mit 7-10 Einzelaufgaben zu
+Gruppe von 2-4 Personen ein “Escape-Spiel” mit 4-6 Einzelaufgaben zu
 einem Fachthema deiner Wahl.
 
 Das Spiel soll im Klassenraum am letzten Kurstag mit den anderen
@@ -101,8 +101,7 @@ Sie sollten auch bei der didaktischen Erläuterung beantwortet werden.
 -  Erfordert das Spiel einen Klassenraum oder würde es auch online
    funktionieren? Findet es idealerweise vor Ort statt?
 
--  Was für Technik ist notwendig? Sollen die Teams Handys verwenden
-   (dürfen)?
+-  Was für Technik ist notwendig? Sollen die Teams Handys verwenden (dürfen)?
 
 -  In welcher Form erhält das Team Aufgaben und Hinweise?
 
@@ -192,7 +191,7 @@ Der Testlauf
 ------------
 
 Probiert euer Spiel mit der Gruppe aus und sammelt Feedback. Je nach
-Anzahl und Umfang der Spiele werden wir die Gruppe teilen. Das
+Anzahl und Umfang der Spiele werden wir die Gruppen auf mehrere Räume teilen. Das
 organisiere ich nachdem ich weiß, womit wir es zu tun haben.
 
 Die Abgabe

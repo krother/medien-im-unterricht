@@ -27,6 +27,12 @@ Inhalte
 - Fermi-Duell
 - 15-Minuten-Bausteine
 
+TEACHING WITH AI:
+- make flashcards (https://github.com/albert-schilling/flashcards)
+- generate quiz questions (Matt Pococks teach skill, research)
+- make podcast, voice: Kokoro, Google Chirp
+- Memory erstellen
+
 Anwendungsfälle
 ---------------
 

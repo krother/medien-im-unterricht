@@ -6,7 +6,7 @@
 <style>
   body {
     background-color: black;
-    color: #00FF00;
+    color: #F2F2F2;
     font-family: monospace;
     padding: 2em;
   }
@@ -18,9 +18,8 @@
     width: 26px;
     height: 26px;
     text-align: center;
-    border: 1px solid #ccc;
-    font-weight: bold;
-    font-size: 15px;
+    border: 1px solid #888;
+    font-size: 17px;
     padding: 4px;
   }
   input#wordInput {
@@ -36,7 +35,7 @@
   #solution {
     margin-top: 1em;
     font-weight: bold;
-    color: green;
+    color: #7CFC9A;
   }
   .row {
     display: flex;
@@ -76,7 +75,7 @@
     <div class="col">
 
 <input type="text" id="wordInput" placeholder="Wort eingeben">
-<button onclick="checkWord()" style="padding: 1em; color:#00FF00; background-color: #444444;">Prüfen</button>
+<button onclick="checkWord()" style="padding: 1em; color:#FFD54F; background-color: #444444;">Prüfen</button>
 
 <div id="foundWords">Gefundene Wörter: </div>
 <div id="solution"></div>
@@ -120,5 +119,6 @@ function checkWord() {
 }
 </script>
 
+<p style="margin-top:2em;"><a href="index.html" style="color:#FFD54F; background-color:#444444; padding:0.5em 1em; text-decoration:none; font-family:monospace;">Zurück</a></p>
 </body>
 </html>

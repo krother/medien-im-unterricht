@@ -7,7 +7,7 @@
   body {
     font-family: sans-serif;
     background-color: black;
-    color: #00FF00;
+    color: #F2F2F2;
     padding: 2em;
   }
 
@@ -77,7 +77,7 @@
     <span class="highlight-box" id="h0"></span>
   </div>
   <div class="row">
-    <div class="logo">iFrucht</div>
+    <div class="logo">amerikanische Obstfirma</div>
     <input class="word" maxlength="5" data-word="apple" data-index="1" placeholder="5 Buchstaben">
     <span class="highlight-box" id="h1"></span>
   </div>
@@ -151,13 +151,14 @@ function checkFinal() {
   const out = document.getElementById("finalResult");
   if (val === "glasfaser") {
     out.textContent = "Lösungsbuchstaben: TE";
-    out.style.color = "green";
+    out.style.color = "#7CFC9A";
   } else {
     out.textContent = "Falsches Wort.";
-    out.style.color = "red";
+    out.style.color = "#FF8A80";
   }
 }
 </script>
 
+<p style="margin-top:2em;"><a href="index.html" style="color:#FFD54F; background-color:#444444; padding:0.5em 1em; text-decoration:none; font-family:monospace;">Zurück</a></p>
 </body>
 </html>

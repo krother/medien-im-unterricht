@@ -6,7 +6,7 @@
 <style>
   body {
     background-color: black;
-    color: #00FF00;
+    color: #F2F2F2;
     font-family: monospace;
     padding: 2em;
     font-family: sans-serif;
@@ -19,17 +19,24 @@
   }
   #wordlist {
     flex: 1;
+    color: black;
     background-color: #eef;
     padding: 1em;
     border-radius: 8px;
+    position: sticky;
+    top: 1em;
+    align-self: flex-start;
+    max-height: calc(100vh - 2em);
+    overflow-y: auto;
   }
-  
+
   .blank {
     display: inline-block;
     min-width: 120px;
     min-height: 1.2em;
-    background-color: #fff8dc;
-    border: 2px dashed #999;
+    background-color: #e3d6a0;
+    color: black;
+    border: 2px dashed #777;
     border-radius: 4px;
     text-align: center;
     vertical-align: middle;
@@ -42,6 +49,7 @@
   }
   .word {
     background-color: #dde;
+    color: black;
     border: 1px solid #999;
     padding: 0.4em;
     margin: 0.3em;
@@ -54,7 +62,7 @@
   }
   #result {
     font-weight: bold;
-    color: green;
+    color: #7CFC9A;
     margin-top: 1em;
   }
 </style>
@@ -119,6 +127,8 @@
   </p>
 
   <p id="result"></p>
+
+  <p style="margin-top:2em;"><a href="index.html" style="color:#FFD54F; background-color:#444444; padding:0.5em 1em; text-decoration:none; font-family:monospace;">Zurück</a></p>
 </div>
 
 <div id="wordlist">
@@ -179,7 +189,7 @@
     const allCorrect = Array.from(blanks).every(b => b.classList.contains("correct"));
     if (allCorrect) {
       result.textContent = "Lösungsbuchstaben: GO";
-      result.style.color = "green";
+      result.style.color = "#7CFC9A";
     }
   }
 </script>

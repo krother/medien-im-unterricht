@@ -7,20 +7,18 @@ Aufgabe 1: Exit-Spiel
 Löst im Team die Rätsel auf
 `www.academis.eu/internet <http://www.academis.eu/internet>`__ .
 
-Aufgabe 2: Begriffe
--------------------
+Begriffsklärung
+---------------
 
-Sammelt Begriffe aus dem Rätsel in der Tabelle "Medien im Unterricht"
-(https://docs.google.com/spreadsheets/d/1HHGivHcoP0-s3LcK_4coQhDLh4umcr84rnpw-6X5HEw/edit?usp=sharing
-) und fügt kurze Erklärungen hinzu.
+- Server : ein Computer im Internet (meist ohne Bildschirm und Tastatur)
+- Cloud : viele Server, kein technischer Begriff
+- Domain : der Name einer Adresse im Internet (z.b. `academis.eu`)
+- Router : ein Gerät, das Computer im Internet miteinander verbindet (in der Wohnung und an größeren Knotenpunkten)
+- Datenbank : ein Computer/Programm, in dem viele Daten gespeichert sind
+- Cookie : Daten, die eine Webseite auf deinem Computer speichert
+- HTML : die Sprache, in der Webseiten geschrieben sind
 
-Aufgabe 3: Internet
--------------------
-
-Schaut den Film "Internet":
-https://www.wdrmaus.de/extras/mausthemen/digitalisierung/filme/internet.php5
-
-Aufgabe 4: Client-Server
+Aufgabe 2: Client-Server
 ------------------------
 
 Diskutiert anhand des Client-Server-Modells, was in folgenden
@@ -33,11 +31,10 @@ Situationen passiert:
 -  du spielst ein Browser-Spiel
 -  du schreibst eine Signal-Nachricht
 
-Aufgabe 5: HTML
+Aufgabe 3: HTML
 ---------------
 
-Erstelle eine Webseite im Texteditor. Speichere sie als Dokument
-\`index.html\` . Öffne die Seite im Browser. Fügt gemeinsam folgende
+Erstelle eine Webseite im Texteditor. Speichere sie als Dokument `index.html` . Öffne die Seite im Browser. Fügt gemeinsam folgende
 Elemente hinzu:
 
 -  Überschrift
@@ -47,95 +44,88 @@ Elemente hinzu:
 -  Einige Unterseiten und ein Menü dazu
 -  Verändere Farben, Schriftarten und Ränder
 
-Du findest ein vollständiges Tutorial für die Sprache HTML auf
-https://wiki.selfhtml.org/wiki/SELFHTML
-
-Aufgabe 6: HTML-Vorlagen
-------------------------
-
-Ladet eine Vorlage von
-https://www.drweb.de/kostenlose-html-themes-templates/ herunter und baut
-sie ein.
-
-Aufgabe 7: Veröffentlichen
+Aufgabe 4: Veröffentlichen
 --------------------------
 
-Veröffentliche deine Seite im Netz. Gehe dazu auf
-https://app.netlify.com/drop und schiebe den kompletten Ordner mit der
-Datei \`index.html\` in das Fenster.
+Veröffentliche eine Seite im Netz. Gehe dazu auf
+`app.netlify.com/drop <https://app.netlify.com/drop>`__ und schiebe den kompletten Ordner mit der
+Datei `index.html` in das Fenster.
 
-Ein Tutorial dafür gibt es auf
-https://www.youtube.com/watch?v=bRUioK_9euw
+Ein Tutorial dafür gibt es auf `www.youtube.com/watch?v=bRUioK_9euw <https://www.youtube.com/watch?v=bRUioK_9euw>`__
 
-Aufgabe 8: Reflexion
---------------------
 
-Diskutiert folgende Fragen
+Learning Management Systeme
+---------------------------
 
--  worauf muß ich bei der Wahl von Farben achten?
--  wie kannst du Musik oder Videos zur Motivation einsetzen?
--  welche Faktoren beeinflussen die Aufmerksamkeit von
-   Unterrichtsteilnehmern?
--  wie kannst du als Lehrkraft die Aufmerksamkeit beeinflussen?
--  Wie reagieren unterschiedliche Lerntypen auf diese Massnahmen?
+Es gibt zahlreiche **Lernmanagemant-Systeme (LMS)**, die Lehrenden ihre Arbeit erleichtern sollen.
+Die meisten davon bieten die Möglichkeit Stundenpläne und Materialien zu pflegen, Lernenden den Zugriff zu ermöglichen.
+Einige enthalten auch Quizze und Chats. Die bekanntesten LMS sind **Moodle** und **Google Classroom**. Auch Trainex gehört dazu.
 
-.. _section-1:
+Auf `https://moodle4.de/ <https://moodle4.de/>`__ kannst du dich in das System **Moodle** einloggen und es ausprobieren.
 
-Aufgabe 9: Suchmaschine
------------------------
-
-Schaue dir das Video zu Suchmaschinen an:
-https://www.wdrmaus.de/filme/sachgeschichten/suchmaschine.php5
-
-Aufgabe 10: Learning Management System
---------------------------------------
-
-Logge dich in das System **Moodle** auf https://moodle4.de/ ein.
+Aufgabe 5: LMS
+--------------
 Bearbeite folgende Aufgaben:
 
--  finde heraus, was du als Trainer/in, Teilnehmer/in und Admin tun
-   darfst
+-  finde heraus, was du als Trainer/in, Teilnehmer/in und Admin tu darfst
 -  lege einen Kurs an
 -  veröffentliche ein Stück Lernmaterial (Text, Bild, PDF, Link)
 -  füge einen Teilnehmer zu einem Kurs hinzu
 -  besuche einen Kurs als Teilnehmer und finde das veröffentlichte
    Material
 
-Aufgabe 11: Umgang mit Fakten
------------------------------
+Digitaler Medienkoffer
+----------------------
 
-Sammelt Kriterien, nach denen ihr verlässliche Quellen für Fakten
-erkennen könnt.
+Hier sind einige unterschiedliche online-Medien:
 
-Aufgabe 12: Digitaler Medienkoffer
-----------------------------------
+Kommunikationstools
++++++++++++++++++++
 
-Probiert folgende Webapplikationen aus. Sammelt Ideen, wie sie sich im
-Unterricht sinnvoll einsetzen lassen. Ergänzt die Liste durch weitere
-Elemente. Tragt den digitalen Medienkoffer in der online-Tabelle ein.
+- **Video-Calls**: Webex, Teams, Zoom, Jitsi, Google Meet
+- **Chat**: Teams, WhatsApp, Outlook, Slack, `Discord <https://discord.com/>`__
+- Notion (kollaboratives Arbeiten an Dokumenten)
+- **Dateien teilen**: Nextcloud, `Google Drive <https://drive.google.com/>`__
+- `Stoppuhr <https://www.academis.eu/de/countdown.html>`__
 
--  http://miro.com/app/
--  http://www.mentimeter.com/
--  https://kahoot.com/de/
--  https://www.typeform.com/
--  https://drive.google.com/
--  https://spreadsheets.google.com/
--  https://www.openstreetmap.org/
--  https://discord.com/
--  https://www.freewordcloudgenerator.com/
--  https://www.online-stopwatch.com/
+Visualisierung
+++++++++++++++
+
+- `Miro <http://miro.com/app/>`__
+- `canva.com/ <https://canva.com/>`__
+- `app.diagrams.net/ <https://app.diagrams.net/>`__
+- `app.napkin.ai <https://app.napkin.ai>`__
+- `Google Spreadsheets <https://spreadsheets.google.com/>`__ - online-Tabellen, z.B. als Wissensspeicher
+- `QR-Code Generator <https://www.academis.eu/de/qr_generator.html>`__ – von Kristian, da datenschutztechnisch unbedenklich
+- `Oncoo <https://canva.com/>`__
+- `Word Cloud Generator <https://www.freewordcloudgenerator.com/>`__
+
+Lernspiele
+++++++++++
+
+- `Mentimeter<http://www.mentimeter.com/>`__
+- `Kahoot	<https://kahoot.com/de/>`__
+- `Typeform	<https://www.typeform.com/>`__
+- `educaplay <https://www.educaplay.com/>`__
+- `app.genially.com <https://app.genially.com>`__ - Seite zum Erstellen von Exit-Spielen
 
 
-Aufgabe 13: Digitale Souveränität
----------------------------------
+Aufgabe 6: Reflexionsfragen
+---------------------------
 
-Diskutiert was digitale Souveränität ist, insbesondere:
+Diskutiert folgende Fragen
 
-1. Warum ist sie allgemein sinnvoll?
-2. Warum ist sie für Lehrkräfte in deinem Bereich wichtig?
-3. Was kannst du tun, um deine digitale Souveränität zu verbessern?
+-  worauf muß ich bei der Wahl von Farben achten?
+-  wie kannst du Musik oder Videos zur Motivation einsetzen?
+-  welche Faktoren beeinflussen die Aufmerksamkeit von Unterrichtsteilnehmern?
+-  wie kannst du als Lehrkraft die Aufmerksamkeit beeinflussen?
+-  Wie reagieren unterschiedliche Lerntypen auf diese Massnahmen?
 
-**Quellen:**
 
--  https://www.cio.bund.de/Webs/CIO/DE/digitale-loesungen/digitale-souveraenitaet/digitale-souveraenitaet-node.html
--  https://european-alternatives.eu/de/alternativen-zu
+Links
+-----
+
+- `Internet, erklärt von der Maus <https://www.wdrmaus.de/extras/mausthemen/digitalisierung/filme/internet.php5>`__
+- `Suchmaschinen von der Maus erklärt <https://www.wdrmaus.de/filme/sachgeschichten/suchmaschine.php5>`__
+- `SelfHTML <https://wiki.selfhtml.org/wiki/SELFHTML>`__ - vollständiges HTML-Tutorial in deutscher Sprache
+- `HTML-Themes <https://www.drweb.de/kostenlose-html-themes-templates/>`__
